@@ -1,0 +1,21 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# User settings
+*.xcuserdatad
+*.xcscmblueprint
+
+# CocoaPods (if you use it)
+Pods/
+
+# Carthage (if you use it)
+Carthage/
+
+# Other
+.DS_Store

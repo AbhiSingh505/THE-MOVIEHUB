@@ -6,7 +6,28 @@
 //
 
 import Foundation
-struct OMDbMovie: Codable,Identifiable{
+struct OMDbSearchResponse: Codable {
+    let Search: [OMDbSearchMovie]
+}
+struct OMDbSearchMovie: Codable, Identifiable {
+    let Title: String
+    let Year: String
+    let imdbID: String
+    let movieType: String
+    let Poster: String
+
+    var id: String { imdbID }
+
+    enum CodingKeys: String, CodingKey {
+        case Title
+        case Year
+        case imdbID
+        case movieType = "Type"   // map JSON key "Type" → Swift property "movieType"
+        case Poster
+    }
+}
+
+struct OMDbMovie: Codable, Identifiable {
     let Title: String
     let Year: String
     let Rated: String
@@ -22,7 +43,7 @@ struct OMDbMovie: Codable,Identifiable{
     let Poster: String
     let imdbRating: String
     let imdbID: String
-    // Required by Identifiable
-      var id: String { imdbID }
 
+    var id: String { imdbID }
 }
+
